@@ -217,9 +217,22 @@ code { background: var(--chip); padding: 0 .3rem; border-radius: 4px; font-size:
 .score-table td.none { font-weight: 400; color: var(--mute); }
 .score-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem; margin-top: 1rem; }
 .score-status { margin: 0; color: var(--mute); font-size: .9rem; }
-.site-footer { border-top: 1px solid var(--line); padding: .6rem 1rem; text-align: center; font-size: .82rem; color: var(--ink); opacity: .8; }
+.site-footer {
+  margin: 0;
+  min-height: 0;
+  padding: .5rem 1rem;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: .82rem;
+  color: var(--mute);   /* readable in light and dark; replaces the old opacity .8 */
+}
 .site-footer p { margin: 0; line-height: 1.4; }
 .site-footer span { white-space: nowrap; }   /* wrap between the three parts, never inside one */
+
+/* Phones: keep the text clear of the back-to-top button (3rem wide, 1rem from the edge) */
+@media (max-width: 599px) {
+  .site-footer { padding-left: 4.25rem; padding-right: 4.25rem; }
+}
 
 /* Game modal */
 dialog { border: 0; padding: 0; background: var(--card); color: var(--ink); border-radius: var(--radius); width: min(540px, 94vw); max-height: 92vh; overflow: auto; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
