@@ -216,21 +216,12 @@
     <h3>Why I made it</h3>
     <p>I wanted a small collection of games that are quick enough for a short break and simple enough to run in any browser tab. Building it was also a good way to practice for this class, since every game needed its own HTML structure, styling and JavaScript logic. It's my Web Systems and Technologies 1 performance task, so I tried to make all three technologies do real work.</p>
 
-    <h3>What I learned</h3>
-    <dl class="learned">
-      <div>
-        <dt>HTML</dt>
-        <dd>Splitting the page into a header, main sections and a footer made it much easier to style and to find things later. I used a <code>&lt;dialog&gt;</code> for the game window because the browser already handles the Esc key and keyboard focus for it.</dd>
-      </div>
-      <div>
-        <dt>CSS</dt>
-        <dd>I put every color in a custom property, so dark mode only has to swap a few values. The game grid uses flexbox with a column count that changes at three breakpoints (600px, 960px and 1280px). That gives four layouts (1, 2, 3 and 5 columns), and it took me a few tries to get right.</dd>
-      </div>
-      <div>
-        <dt>JavaScript</dt>
-        <dd>Each game is an object with a start function that builds the board and returns a cleanup function that stops its timers. Chess was the hardest because every move has to be checked so you can't leave your king in check. Tic Tac Toe uses minimax, with a small chance of a random move so it can be beaten. localStorage keeps your theme and best scores.</dd>
-      </div>
-    </dl>
+<h3>What I learned</h3>
+<dl class="learned">
+  <div><dt>HTML</dt><dd>HTML is the skeleton of a website. Before I started, I didn't realize how much planning goes into the layout: what goes in the header, what gets its own section, and what belongs in the footer.</dd></div>
+  <div><dt>CSS</dt><dd>CSS is what makes a website look good, and it's more than picking colors. I learned that the same page has to look right on a big screen and on a phone, and that adding a dark mode is mostly about choosing a second set of colors.</dd></div>
+  <div><dt>JavaScript</dt><dd>JavaScript is what makes a page actually do things. Building ten different games taught me that each one needs its own rules, and that a site can remember things like your theme and best scores.</dd></div>
+</dl>
 
     <h3>What I'd add next</h3>
     <p>Castling and en passant for chess.</p>
