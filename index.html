@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BoredBox: ten small browser games</title>
+  <meta name="description" content="BoredBox is a school project: ten browser games for a short break.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23E0B3FF'/%3E%3Ccircle cx='10.5' cy='11' r='2.2' fill='%232A2468'/%3E%3Ccircle cx='21.5' cy='11' r='2.2' fill='%232A2468'/%3E%3Cpath d='M9.5 19.5q6.5 6 13 0' fill='none' stroke='%232A2468' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <!-- Poppins is the only font. System fonts are the fallback if you're offline. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Set the saved theme before the page paints so it doesn't flash
+    try {
+      var t = localStorage.getItem('bb-theme');
+      if (!t && matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+
+<!-- Icons used by the interface -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+</svg>
+
+<a class="skip" href="#games">Skip to the games</a>
+
+<!-- Header -->
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="BoredBox, back to top">
+    <img class="logo" src="logo.svg" alt="BoredBox logo" width="32" height="32">
+    <span class="wordmark">BoredBox</span>
+  </a>
+  <nav aria-label="Main navigation">
+    <ul>
+      <li><a href="#games">Games</a></li>
+      <li><a href="#scores">Scores</a></li>
+      <li><a href="#about">About</a></li>
+      <li>
+        <button class="icon-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- Hero: short intro plus a Tic Tac Toe board that plays itself -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <h1 id="hero-title">Quick games for a quick break</h1>
+      <p class="lead">BoredBox is ten browser games for a short break, from one-minute reflex tests to a full game of chess. There's nothing to install or sign up for.</p>
+      <div class="cta">
+        <button class="btn btn-cta" id="randomBtn" type="button">Play a random game</button>
+        <a class="btn btn-ghost" href="#games">Browse the games</a>
+      </div>
+    </div>
+    <button class="hero-board" id="heroBoard" type="button" aria-label="Preview of Tic Tac Toe. Press to play it yourself.">
+      <span class="hb-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="hb-cap">Tic Tac Toe, playing itself. Click to play.</span>
+    </button>
+  </section>
+
+  <!-- Games -->
+  <section id="games" class="section" aria-labelledby="games-title">
+    <h2 id="games-title">The games</h2>
+    <div class="toolbar">
+      <div class="chips" id="chips" role="group" aria-label="Filter games by category">
+        <button class="chip is-on" type="button" data-filter="All" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-filter="Strategy" aria-pressed="false">Strategy</button>
+        <button class="chip" type="button" data-filter="Puzzle" aria-pressed="false">Puzzle</button>
+        <button class="chip" type="button" data-filter="Reflex" aria-pressed="false">Reflex</button>
+        <button class="chip" type="button" data-filter="Brain" aria-pressed="false">Brain</button>
+      </div>
+      <label class="search">
+        <span class="sr">Search games</span>
+        <input type="search" id="search" placeholder="Search games" autocomplete="off">
+      </label>
+    </div>
+
+    <!-- Each card is one big button (the title link stretches over the card) -->
+    <div class="grid" id="grid">
+
+      <article class="card" data-game="ttt" data-cat="Strategy" data-name="Tic Tac Toe">
+        <svg class="pv" viewBox="0 0 120 80" aria-hidden="true"><path class="k" d="M50 10v60M70 10v60M30 30h60M30 50h60"/><path class="s" d="M35 15l10 10M45 15l-10 10M55 15l10 10M65 15l-10 10M75 55l10 10M85 55l-10 10"/><circle class="k" cx="60" cy="40" r="6"/><circle class="k" cx="40" cy="60" r="6"/><circle class="k" cx="80" cy="20" r="6"/></svg>
+        <div class="card-body">
+          <h3><button class="card-btn" type="button" data-play="ttt" aria-label="Play Tic Tac Toe">Tic Tac Toe</button></h3>
+          <p>You are X. The computer sometimes makes mistakes, so you can win.</p>
+          <p class="meta"><span class="tag">Strategy</span><span class="best" data-best="ttt"></span></p>
+        </div>
+        <span class="play" aria-hidden="true">Play</span>
+      </article>
+
+      <article class="card" data-game="stack" data-cat="Reflex" data-name="Wobble Tower">
+        <svg class="pv" viewBox="0 0 120 80" aria-hidden="true"><rect class="a" x="30" y="62" width="60" height="10" rx="2"/><rect class="a" x="36" y="50" width="52" height="10" rx="2" opacity=".85"/><rect class="a" x="42" y="38" width="42" height="10" rx="2" opacity=".7"/><rect class="a" x="46" y="26" width="30" height="10" rx="2" opacity=".55"/><rect class="k" x="58" y="12" width="30" height="10" rx="2" stroke-dasharray="4 3"/><rect class="a" x="92" y="52" width="10" height="8" rx="2" transform="rotate(25 97 56)" opacity=".5"/></svg>
+        <div class="card-body">
+          <h3><button class="card-btn" type="button" data-play="stack" aria-label="Play Wobble Tower">Wobble Tower</button></h3>
+          <p>Drop the sliding block onto the tower. Whatever hangs over gets cut off.</p>
+          <p class="meta"><span class="tag">Reflex</span><span class="best" data-best="stack"></span></p>
+        </div>
+        <span class="play" aria-hidden="true">Play</span>
+      </article>
+
+      <article class="card" data-game="mines" data-cat="Puzzle" data-name="Mini Minesweeper">
+        <svg class="pv" viewBox="0 0 120 80" aria-hidden="true"><rect class="a" x="16" y="14" width="88" height="52" rx="4" opacity=".3"/><rect class="w" x="16" y="31" width="18" height="18"/><rect class="w" x="34" y="31" width="17" height="18"/><rect class="w" x="16" y="49" width="18" height="17"/><path class="k thin" d="M34 14v52M51 14v52M69 14v52M86 14v52M16 31h88M16 49h88"/><text class="t" x="42.5" y="44">2</text><text class="t" x="25" y="62">1</text><path class="i" d="M75 28V18l9 3-9 3"/><circle class="i" cx="95" cy="57" r="5"/></svg>
+        <div class="card-body">
+          <h3><button class="card-btn" type="button" data-play="mines" aria-label="Play Mini Minesweeper">Mini Minesweeper</button></h3>
+          <p>An 8 by 8 grid with 10 mines. Your first click is always safe.</p>
+          <p class="meta"><span class="tag">Puzzle</span><span class="best" data-best="mines"></span></p>
+        </div>
+        <span class="play" aria-hidden="true">Play</span>
+      </article>
+
+      <article class="card" data-game="match" data-cat="Brain" data-name="Find &amp; Match">
+        <svg class="pv" viewBox="0 0 120 80" aria-hidden="true"><rect class="a" x="10" y="18" width="28" height="44" rx="5" opacity=".35"/><text class="t" x="24" y="46">?</text><rect class="kw" x="46" y="18" width="28" height="44" rx="5"/><circle class="a" cx="60" cy="40" r="8"/><rect class="kw" x="82" y="18" width="28" height="44" rx="5" style="stroke:var(--c)"/><circle class="a" cx="96" cy="40" r="8"/></svg>
+        <div class="card-body">
+          <h3><button class="card-btn" type="button" data-play="match" aria-label="Play Find and Match">Find &amp; Match</button></h3>
+          <p>Flip cards to find all 8 pairs in as few moves as you can.</p>
+          <p class="meta"><span class="tag">Brain</span><span class="best" data-best="match"></span></p>
+        </div>
+        <span class="play" aria-hidden="true">Play</span>
+      </article>
+
+      <article class="card" data-game="four" data-cat="Strategy" data-name="4 in a Row">
+        <svg class="pv" viewBox="0 0 120 80" aria-hidden="true"><defs><pattern id="p4" x="11" y="5" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="5" fill="#F5F4FF"/></pattern></defs><rect class="a" x="11" y="5" width="98" height="70" rx="6"/><rect x="11" y="5" width="98" height="70" rx="6" fill="url(#p4)"/><circle class="i" cx="46" cy="68" r="5"/><circle class="i" cx="60" cy="68" r="5"/><circle class="i" cx="74" cy="68" r="5"/><circle class="i" cx="88" cy="68" r="5"/><circle class="pk" cx="32" cy="68" r="5"/><circle class="pk" cx="60" cy="54" r="5"/><circle class="pk" cx="74" cy="54" r="5"/><circle class="i" cx="46" cy="54" r="5"/></svg>
+        <div class="card-body">
+          <h3><button class="card-btn" type="button" data-play="four" aria-label="Play 4 in a Row">4 in a Row</button></h3>
+          <p>Drop discs and connect four before the computer does.</p>
+          <p class="meta"><span class="tag">Strategy</span><span class="best" data-best="four"></span></p>
+        </div>
+        <span class="play" aria-hidden="true">Play</span>
+      </article>
+
+      <article class="card" data-game="mole" data-cat="Reflex" data-name="Whack a Mole">
+        <svg class="pv" viewBox="0 0 120 80" aria-hidden="true"><ellipse class="i" cx="30" cy="62" rx="14" ry="6"/><ellipse class="i" cx="60" cy="62" rx="14" ry="6"/><ellipse class="i" cx="90" cy="62" rx="14" ry="6"/><path class="a" d="M47 62a13 14 0 0126 0z"/><circle class="i" cx="55" cy="52" r="2"/><circle class="i" cx="65" cy="52" r="2"/><circle class="l" cx="60" cy="57" r="3"/><g transform="rotate(-35 96 30)"><rect class="a" x="82" y="14" width="26" height="14" rx="3"/><rect class="i" x="93" y="28" width="4" height="26"/></g></svg>
+        <div class="card-body">
+          <h3><button class="card-btn" type="button" data-play="mole" aria-label="Play Whack a Mole">Whack a Mole</button></h3>
+          <p>Tap the mole before it moves. Try for 12 points in 20 seconds.</p>
+          <p class="meta"><span class="tag">Reflex</span><span class="best" data-best="mole"></span></p>
+        </div>
+        <span class="play" aria-hidden="true">Play</span>
+      </article>
+
+      <article class="card" data-game="shut" data-cat="Brain" data-name="Shut the Box">
+        <svg class="pv" viewBox="0 0 120 80" aria-hidden="true"><rect class="kw" x="10.5" y="6" width="14" height="18" rx="2"/><rect class="i" x="27.5" y="6" width="14" height="18" rx="2"/><rect class="kw" x="44.5" y="6" width="14" height="18" rx="2"/><rect class="kw" x="61.5" y="6" width="14" height="18" rx="2"/><rect class="i" x="78.5" y="6" width="14" height="18" rx="2"/><rect class="kw" x="95.5" y="6" width="14" height="18" rx="2"/><rect class="kw" x="10.5" y="27" width="14" height="18" rx="2"/><rect class="kw" x="27.5" y="27" width="14" height="18" rx="2"/><rect class="i" x="44.5" y="27" width="14" height="18" rx="2"/><rect class="kw" x="61.5" y="27" width="14" height="18" rx="2"/><rect class="kw" x="78.5" y="27" width="14" height="18" rx="2"/><rect class="kw" x="95.5" y="27" width="14" height="18" rx="2"/><text class="t sm" x="17.5" y="19">1</text><text class="t sm" x="51.5" y="19">3</text><text class="t sm" x="68.5" y="19">4</text><text class="t sm" x="102.5" y="19">6</text><text class="t sm" x="17.5" y="40">7</text><text class="t sm" x="34.5" y="40">8</text><text class="t sm" x="68.5" y="40">10</text><text class="t sm" x="85.5" y="40">11</text><text class="t sm" x="102.5" y="40">12</text><rect class="kw" x="34" y="52" width="20" height="20" rx="4"/><circle class="i" cx="40" cy="58" r="1.8"/><circle class="i" cx="48" cy="66" r="1.8"/><rect class="kw" x="66" y="52" width="20" height="20" rx="4"/><circle class="i" cx="71" cy="57" r="1.8"/><circle class="i" cx="81" cy="57" r="1.8"/><circle class="i" cx="76" cy="62" r="1.8"/><circle class="i" cx="71" cy="67" r="1.8"/><circle class="i" cx="81" cy="67" r="1.8"/></svg>
+        <div class="card-body">
+          <h3><button class="card-btn" type="button" data-play="shut" aria-label="Play Shut the Box">Shut the Box</button></h3>
+          <p>Roll the dice, then shut tiles that add up to your roll.</p>
+          <p class="meta"><span class="tag">Brain</span><span class="best" data-best="shut"></span></p>
+        </div>
+        <span class="play" aria-hidden="true">Play</span>
+      </article>
+
+      <article class="card" data-game="react" data-cat="Reflex" data-name="Reaction Time">
+        <svg class="pv" viewBox="0 0 120 80" aria-hidden="true"><rect class="a" x="22" y="12" width="76" height="56" rx="10"/><path fill="#fff" d="M64 17L43 45h14l-3 18 23-29H63z"/></svg>
+        <div class="card-body">
+          <h3><button class="card-btn" type="button" data-play="react" aria-label="Play Reaction Time">Reaction Time</button></h3>
+          <p>Tap as soon as the pad turns green. Five rounds, then your average.</p>
+          <p class="meta"><span class="tag">Reflex</span><span class="best" data-best="react"></span></p>
+        </div>
+        <span class="play" aria-hidden="true">Play</span>
+      </article>
+
+      <article class="card" data-game="chess" data-cat="Strategy" data-name="Chess">
+        <svg class="pv" viewBox="0 0 120 80" aria-hidden="true"><defs><pattern id="pc" x="20" y="8" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#E8E6FF"/><rect x="16" y="16" width="16" height="16" fill="#E8E6FF"/><rect x="16" width="16" height="16" fill="#9FA8F5"/><rect y="16" width="16" height="16" fill="#9FA8F5"/></pattern></defs><rect x="20" y="8" width="80" height="64" fill="url(#pc)"/><text class="pcw" x="44" y="38">&#9822;&#xFE0E;</text><text class="pcb" x="76" y="54">&#9823;&#xFE0E;</text></svg>
+        <div class="card-body">
+          <h3><button class="card-btn" type="button" data-play="chess" aria-label="Play Chess">Chess</button></h3>
+          <p>You play white against a simple computer. No castling or en passant yet.</p>
+          <p class="meta"><span class="tag">Strategy</span><span class="best" data-best="chess"></span></p>
+        </div>
+        <span class="play" aria-hidden="true">Play</span>
+      </article>
+
+      <article class="card" data-game="dot" data-cat="Reflex" data-name="On the Dot">
+        <svg class="pv" viewBox="0 0 120 80" aria-hidden="true"><circle class="k" cx="60" cy="44" r="26"/><path class="k" d="M54 12h12M60 12v6"/><path class="s" d="M60 44V26"/><circle class="a" cx="60" cy="44" r="4"/><path class="k thin" d="M60 20v4M60 64v4M36 44h4M80 44h4"/></svg>
+        <div class="card-body">
+          <h3><button class="card-btn" type="button" data-play="dot" aria-label="Play On the Dot">On the Dot</button></h3>
+          <p>Stop the clock at the target second. The clock hides after 2 seconds.</p>
+          <p class="meta"><span class="tag">Reflex</span><span class="best" data-best="dot"></span></p>
+        </div>
+        <span class="play" aria-hidden="true">Play</span>
+      </article>
+
+    </div>
+    <p class="empty" id="empty" hidden>No games match that. Try another category or clear the search.</p>
+  </section>
+
+  <!-- Best scores (filled in by script.js) -->
+  <section id="scores" class="section scores" aria-labelledby="scores-title">
+    <h2 id="scores-title">Your best scores</h2>
+    <div class="score-card">
+      <table class="score-table">
+        <caption class="sr">Your best result in each game</caption>
+        <thead><tr><th scope="col">Game</th><th scope="col">Best</th></tr></thead>
+        <tbody id="score-rows"></tbody>
+      </table>
+    </div>
+    <div class="score-actions">
+      <button class="btn btn-ghost" id="reset-scores" type="button">Reset scores</button>
+      <p class="score-status" id="scores-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section about" aria-labelledby="about-title">
+    <h2 id="about-title">About this project</h2>
+
+    <h3>Why I made it</h3>
+    <p>I wanted a small collection of games that are quick enough for a short break and simple enough to run in any browser tab. Building it was also a good way to practice for this class, since every game needed its own HTML structure, styling and JavaScript logic. It's my Web Systems and Technologies 1 performance task, so I tried to make all three technologies do real work.</p>
+
+    <h3>What I learned</h3>
+    <dl class="learned">
+      <div>
+        <dt>HTML</dt>
+        <dd>Splitting the page into a header, main sections and a footer made it much easier to style and to find things later. I used a <code>&lt;dialog&gt;</code> for the game window because the browser already handles the Esc key and keyboard focus for it.</dd>
+      </div>
+      <div>
+        <dt>CSS</dt>
+        <dd>I put every color in a custom property, so dark mode only has to swap a few values. The game grid uses flexbox with a column count that changes at three breakpoints (600px, 960px and 1280px). That gives four layouts (1, 2, 3 and 5 columns), and it took me a few tries to get right.</dd>
+      </div>
+      <div>
+        <dt>JavaScript</dt>
+        <dd>Each game is an object with a start function that builds the board and returns a cleanup function that stops its timers. Chess was the hardest because every move has to be checked so you can't leave your king in check. Tic Tac Toe uses minimax, with a small chance of a random move so it can be beaten. localStorage keeps your theme and best scores.</dd>
+      </div>
+    </dl>
+
+    <h3>What I'd add next</h3>
+    <p>Castling and en passant for chess.</p>
+  </section>
+</main>
+
+<footer class="site-footer"><p><span>© 2026 BoredBox ·</span> <span>Made by [YOUR NAME] ·</span> <span>Web Systems and Technologies 1</span></p></footer>
+
+<!-- Game window -->
+<dialog id="modal" aria-labelledby="modal-title" aria-describedby="modal-how">
+  <div class="modal-body">
+    <div class="modal-top">
+      <div class="modal-head">
+        <h2 id="modal-title">Game</h2>
+        <div class="modal-actions">
+          <button class="btn btn-ghost btn-sm" id="restart" type="button">Restart</button>
+          <button class="btn btn-sm" id="close" type="button">Close</button>
+        </div>
+      </div>
+      <p class="how" id="modal-how"></p>
+      <div class="level" id="level" hidden>
+        <span class="level-label" id="level-label">Computer</span>
+        <div class="seg" role="group" aria-labelledby="level-label">
+          <button type="button" data-level="easy" aria-pressed="false">Easy</button>
+          <button type="button" data-level="hard" aria-pressed="true">Hard</button>
+        </div>
+      </div>
+    </div>
+    <p class="best-line" id="modal-best"></p>
+    <div id="stage"></div>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </div>
+</dialog>
+
+<!-- Asks before a game in progress is closed or restarted. Opens on top of the game window. -->
+<dialog id="leave-dialog" role="alertdialog" aria-labelledby="leave-title" aria-describedby="leave-text">
+  <div class="leave-body">
+    <h2 id="leave-title">Leave this game?</h2>
+    <p id="leave-text">Your progress in this game will be lost.</p>
+    <div class="leave-actions">
+      <button class="btn btn-ghost" id="keep" type="button" autofocus>Keep playing</button>
+      <button class="btn" id="leave" type="button">Leave game</button>
+    </div>
+  </div>
+</dialog>
+
+<button class="to-top" id="toTop" type="button" aria-label="Back to top" title="Back to top" hidden>
+  <svg class="ico" aria-hidden="true"><use href="#i-up"/></svg>
+</button>
+<div id="confetti" aria-hidden="true"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
