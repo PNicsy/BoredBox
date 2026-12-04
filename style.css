@@ -217,11 +217,8 @@ code { background: var(--chip); padding: 0 .3rem; border-radius: 4px; font-size:
 .score-table td.none { font-weight: 400; color: var(--mute); }
 .score-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem; margin-top: 1rem; }
 .score-status { margin: 0; color: var(--mute); font-size: .9rem; }
-.site-footer {
-  margin-top: 2rem; padding: 1.2rem clamp(1rem, 4vw, 2.5rem) 5rem;   /* extra bottom space keeps the back-to-top button off the text */
-  border-top: 1px solid var(--line); text-align: center; color: var(--mute); font-size: .9rem;
-}
-.site-footer p { margin: 0 auto; max-width: 40rem; text-wrap: balance; }
+.site-footer { border-top: 1px solid var(--line); padding: .6rem 1rem; text-align: center; font-size: .82rem; color: var(--ink); opacity: .8; }
+.site-footer p { margin: 0; line-height: 1.4; }
 .site-footer span { white-space: nowrap; }   /* wrap between the three parts, never inside one */
 
 /* Game modal */
